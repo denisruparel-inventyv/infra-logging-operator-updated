@@ -65,48 +65,38 @@ http:
     # Labels to query http service
     labels: {}
 
-  rbac:
-    # -- Create rbac service account and roles.
-    enabled: true
-    # -- Keep the operators RBAC resources after the operator is deleted to allow removing pending finalizers.
-    retainOnDelete: false
-    # specify service account manually
-    # serviceAccountName: custom
-    # -- Create ClusterRole that extend the existing view ClusterRole to interact with logging-operator CRDs
-    ## Ref: https://kubernetes.io/docs/reference/access-authn-authz/rbac/#aggregated-clusterroles
-    createAggregatedViewClusterRole: false
-    # -- Create ClusterRole that extend the existing edit ClusterRole to interact with logging-operator CRDs
-    ## Ref: https://kubernetes.io/docs/reference/access-authn-authz/rbac/#aggregated-clusterroles
-    createAggregatedEditClusterRole: true
-    # -- Create ClusterRole that extend the existing admin ClusterRole to interact with logging-operator CRDs
-    ## Ref: https://kubernetes.io/docs/reference/access-authn-authz/rbac/#aggregated-clusterroles
-    createAggregatedAdminClusterRole: true
+rbac:
+  # -- Create rbac service account and roles.
+  enabled: true
+  # -- Keep the operators RBAC resources after the operator is deleted to allow removing pending finalizers.
+  retainOnDelete: false
+  # specify service account manually
+  # serviceAccountName: custom
+  # -- Create ClusterRole that extend the existing view ClusterRole to interact with logging-operator CRDs
+  ## Ref: https://kubernetes.io/docs/reference/access-authn-authz/rbac/#aggregated-clusterroles
+  createAggregatedViewClusterRole: false
+  # -- Create ClusterRole that extend the existing edit ClusterRole to interact with logging-operator CRDs
+  ## Ref: https://kubernetes.io/docs/reference/access-authn-authz/rbac/#aggregated-clusterroles
+  createAggregatedEditClusterRole: true
+  # -- Create ClusterRole that extend the existing admin ClusterRole to interact with logging-operator CRDs
+  ## Ref: https://kubernetes.io/docs/reference/access-authn-authz/rbac/#aggregated-clusterroles
+  createAggregatedAdminClusterRole: true
 
-    # -- Grant secrets access through namespaced Role/RoleBinding instead of the ClusterRole.
-    namespacedSecrets:
-      enabled: true
-      # -- Namespaces to create the Role/RoleBinding in. Empty means the ns-logging namespace.
-      namespaces: []
-      # -- Secrets the operator may update/patch/delete. get/list/watch/create apply to all secrets in the namespace.
-      resourceNames:
-      - amd-conn-es                   
-      - amd-conn-es-test              
-      - dev-cred-azure                
-      - infra-prod-regsecret          
-      - logging-fluentbit             
-      - logging-fluentd               
-      - logging-fluentd-app           
-      - logging-fluentd-output        
-      - sh.helm.release.v1.logging.v10
-      - sh.helm.release.v1.logging.v11
-      - sh.helm.release.v1.logging.v12
-      - sh.helm.release.v1.logging.v13
-      - sh.helm.release.v1.logging.v14
-      - sh.helm.release.v1.logging.v15
-      - sh.helm.release.v1.logging.v16
-      - sh.helm.release.v1.logging.v7 
-      - sh.helm.release.v1.logging.v8 
-      - sh.helm.release.v1.logging.v9
+  # -- Grant secrets access through namespaced Role/RoleBinding instead of the ClusterRole.
+  namespacedSecrets:
+    enabled: true
+    # -- Namespaces to create the Role/RoleBinding in. Empty means the operator's own namespace.
+    namespaces: []
+    # -- Secrets the operator may update/patch/delete. get/list/watch/create apply to all secrets in the namespace.
+    resourceNames:
+    - amd-conn-es
+    - amd-conn-es-test
+    - dev-cred-azure
+    - infra-prod-regsecret
+    - logging-fluentbit
+    - logging-fluentd
+    - logging-fluentd-app
+    - logging-fluentd-output
 
 monitoring:
   serviceMonitor:
@@ -119,7 +109,7 @@ monitoring:
 
 # -- Pod SecurityContext for Logging operator. [More info](https://kubernetes.io/docs/concepts/policy/security-context/)
 ## SecurityContext holds pod-level security attributes and common container settings.
-## This defaults to non root user with uid 1000 and gid 2000.	*v1.PodSecurityContext	false
+## This defaults to non root user with uid 1000 and gid 2000.  *v1.PodSecurityContext  false
 ## ref: https://kubernetes.io/docs/tasks/configure-pod-container/security-context/
 podSecurityContext: {}
 #  runAsNonRoot: true
@@ -413,4 +403,3 @@ extraManifests: []
   #     name: extra-manifest
   #   data:
   #     extra-data: "value"
-
