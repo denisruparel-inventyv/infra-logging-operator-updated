@@ -1,0 +1,9 @@
+dependencies:
+- name: logging-operator-crds
+  repository: ""
+  version: 0.0.0
+- name: telemetry-controller
+  repository: oci://ghcr.io/kube-logging/helm-charts
+  version: 0.5.7
+digest: sha256:97025e252b26c6d0bfc6076a04d4c04585511e1efad6d93864a161799d81679b
+generated: "2026-08-11T11:47:10.687044+02:00"
